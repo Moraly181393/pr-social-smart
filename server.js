@@ -86,9 +86,24 @@ footer{text-align:center;color:#8995b4;padding:20px;font-size:12px}
 <footer>PR SOCIAL SMART · Tableau de bord personnel</footer>
 
 <script>
-const key="prSocialSmartData";
-let data=JSON.parse(localStorage.getItem(key)||'{"tasks":[],"goal":1,"networks":{}}');
-function save(){localStorage.setItem(key,JSON.stringify(data));render();}
+const key = "prSocialSmartData";
+let data = {tasks: [], goal: 1, networks: {}};
+
+try {
+  const saved = localStorage.getItem(key);
+  if (saved) data = JSON.parse(saved);
+} catch (error) {
+  console.log("Stockage local indisponible");
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (error) {
+    console.log("Sauvegarde locale indisponible");
+  }
+  render();
+}
 function money(n){return "$"+Number(n).toFixed(4);}
 function addTask(){
  const name=document.getElementById("taskName").value.trim();
