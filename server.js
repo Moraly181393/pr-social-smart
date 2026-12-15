@@ -106,13 +106,24 @@ function save() {
 }
 function money(n){return "$"+Number(n).toFixed(4);}
 function addTask(){
- const name=document.getElementById("taskName").value.trim();
- const amount=Number(document.getElementById("taskAmount").value);
- if(!name||!Number.isFinite(amount)||amount<=0){alert("Entrez un nom et un gain supérieur à zéro.");return;}
- data.tasks.unshift({name,amount,date:new Date().toISOString()});
- document.getElementById("taskName").value="";
- document.getElementById("taskAmount").value="";
- save();
+  const name = document.getElementById("taskName").value.trim();
+  const amount = Number(document.getElementById("taskAmount").value);
+
+  if (!name || !Number.isFinite(amount) || amount <= 0) {
+    alert("Entrez un nom et un gain supérieur à zéro.");
+    return;
+  }
+
+  data.tasks.unshift({
+    name: name,
+    amount: amount,
+    date: new Date().toISOString()
+  });
+
+  document.getElementById("taskName").value = "";
+  document.getElementById("taskAmount").value = "";
+
+  save();
 }
 function saveGoal(){
  const v=Number(document.getElementById("goal").value);
