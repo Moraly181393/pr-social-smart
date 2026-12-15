@@ -103,6 +103,7 @@ try {
   console.error("Erreur de stockage :", error);
 }
 
+
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(data));
@@ -111,8 +112,11 @@ function save() {
   }
   render();
 }
+
+function money(n) {
+  return "$" + Number(n).toFixed(4);
 }
-function money(n){return "$"+Number(n).toFixed(4);}
+
 function addTask(){
   const name = document.getElementById("taskName").value.trim();
   const amount = Number(document.getElementById("taskAmount").value);
