@@ -91,18 +91,26 @@ let data = {tasks: [], goal: 1, networks: {}};
 
 try {
   const saved = localStorage.getItem(key);
-  if (saved) data = JSON.parse(saved);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (parsed && typeof parsed === "object") {
+      data.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
+      data.goal = Number(parsed.goal) || 1;
+      data.networks = parsed.networks || {};
+    }
+  }
 } catch (error) {
-  console.log("Stockage local indisponible");
+  console.error("Erreur de stockage :", error);
 }
 
 function save() {
   try {
     localStorage.setItem(key, JSON.stringify(data));
   } catch (error) {
-    console.log("Sauvegarde locale indisponible");
+    alert("Impossible de sauvegarder dans ce navigateur.");
   }
   render();
+}
 }
 function money(n){return "$"+Number(n).toFixed(4);}
 function addTask(){
